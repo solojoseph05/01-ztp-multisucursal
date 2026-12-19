@@ -1,0 +1,31 @@
+name: ztp-multisucursal
+topology:
+  nodes:
+    hub:
+      kind: frr
+      image: quay.io/frrouting/frr:containerlab-10.7.1
+      startup-config: configs/hub/frr.conf
+      daemons:
+        - staticd
+    branch1:
+      kind: frr
+      image: quay.io/frrouting/frr:containerlab-10.7.1
+      startup-config: configs/branch1/frr.conf
+      daemons:
+        - staticd
+    branch2:
+      kind: frr
+      image: quay.io/frrouting/frr:containerlab-10.7.1
+      startup-config: configs/branch2/frr.conf
+      daemons:
+        - staticd
+    branch3:
+      kind: frr
+      image: quay.io/frrouting/frr:containerlab-10.7.1
+      startup-config: configs/branch3/frr.conf
+      daemons:
+        - staticd
+  links:
+    - endpoints: ["hub:eth1", "branch1:eth1"]
+    - endpoints: ["hub:eth2", "branch2:eth1"]
+    - endpoints: ["hub:eth3", "branch3:eth1"]

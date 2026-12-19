@@ -1,0 +1,23 @@
+---
+- name: Generar configuraciones FRR desde Source of Truth
+  hosts: localhost
+  gather_facts: false
+  vars_files:
+    - ../inventory/network_sot.yml
+  tasks:
+    - name: Crear directorio por nodo
+      ansible.builtin.file:
+        path: "../configs/{{ item.key }}"
+        state: directory
+        mode: "0755"
+      loop: "{{ nodes | dict2items }}"
+
+    - name: Renderizar frr.conf por nodo
+      ansible.builtin.template:
+        src: ../templates/frr.conf.j2
+        dest: "../configs/{{ item.key }}/frr.conf"
+        mode: "0644"
+      loop: "{{ nodes | dict2items }}"
+      vars:
+        node: "{{ item.value }}"
+        inventory_hostname: "{{ item.key }}"

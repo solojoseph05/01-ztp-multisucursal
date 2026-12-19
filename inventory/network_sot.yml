@@ -1,0 +1,48 @@
+---
+vlans:
+  mgmt: { id: 10, subnet: "10.10.0.0/24" }
+  lan:  { id: 20, subnet: "10.20.0.0/24" }
+
+nodes:
+  hub:
+    role: hub
+    router_id: "1.1.1.1"
+    loopback: "10.255.0.1/32"
+    interfaces:
+      eth1: "172.16.1.1/30"
+      eth2: "172.16.2.1/30"
+      eth3: "172.16.3.1/30"
+    static_routes:
+      - prefix: "192.168.10.0/24"
+        next_hop: "172.16.1.2"
+      - prefix: "192.168.20.0/24"
+        next_hop: "172.16.2.2"
+      - prefix: "192.168.30.0/24"
+        next_hop: "172.16.3.2"
+
+  branch1:
+    role: branch
+    router_id: "2.2.2.1"
+    loopback: "10.255.0.2/32"
+    interfaces:
+      eth1: "172.16.1.2/30"
+    lan_prefix: "192.168.10.1/24"
+    default_gw: "172.16.1.1"
+
+  branch2:
+    role: branch
+    router_id: "2.2.2.2"
+    loopback: "10.255.0.3/32"
+    interfaces:
+      eth1: "172.16.2.2/30"
+    lan_prefix: "192.168.20.1/24"
+    default_gw: "172.16.2.1"
+
+  branch3:
+    role: branch
+    router_id: "2.2.2.3"
+    loopback: "10.255.0.4/32"
+    interfaces:
+      eth1: "172.16.3.2/30"
+    lan_prefix: "192.168.30.1/24"
+    default_gw: "172.16.3.1"

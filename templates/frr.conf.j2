@@ -1,0 +1,25 @@
+frr defaults traditional
+hostname {{ inventory_hostname }}
+!
+{% for iface, ip in node.interfaces.items() %}
+interface {{ iface }}
+ ip address {{ ip }}
+!
+{% endfor %}
+{% if node.lan_prefix is defined %}
+interface lo
+ ip address {{ node.loopback }}
+ ip address {{ node.lan_prefix }}
+!
+ip route 0.0.0.0/0 {{ node.default_gw }}
+{% else %}
+interface lo
+ ip address {{ node.loopback }}
+!
+{% for route in node.static_routes %}
+ip route {{ route.prefix }} {{ route.next_hop }}
+{% endfor %}
+{% endif %}
+!
+line vty
+!
